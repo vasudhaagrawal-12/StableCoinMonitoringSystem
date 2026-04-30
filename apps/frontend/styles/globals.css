@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======================
+   DARK THEME FOUNDATION
+====================== */
+
+:root {
+  --bg: #0B0F17;
+  --surface: #111827;
+  --surface-elevated: #182233;
+  --surface-hover: #1F2A3A;
+  --border: #1F2937;
+
+  --text-primary: #E5E7EB;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  --primary: #22D3EE;
+  --success: #22C55E;
+  --warning: #FACC15;
+  --danger: #F43F5E;
+}
+
+/* ======================
+   BASE RESET
+====================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: Inter, sans-serif;
+}
+
+/* ======================
+   REMOVE WHITE DEFAULTS
+====================== */
+
+/* Tables */
+table {
+  background: transparent;
+}
+
+thead {
+  background: var(--surface-elevated);
+}
+
+tbody tr {
+  background: transparent;
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Div defaults */
+div, section, article, aside, nav, header, footer {
+  background-color: transparent;
+}
+
+/* Force replace common light classes */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100,
+.hover\:bg-gray-50:hover,
+.hover\:bg-gray-100:hover {
+  background-color: var(--surface) !important;
+}
+
+/* ======================
+   COMPONENT STYLES
+====================== */
+
+@layer components {
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  }
+
+  .card:hover {
+    background: var(--surface-elevated);
+  }
+
+  .alert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.2s ease;
+  }
+
+  .alert-card:hover {
+    background: var(--surface-hover);
+  }
+
+  .nav-item {
+    color: var(--text-secondary);
+    transition: 0.2s;
+  }
+
+  .nav-item:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: black;
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+}
+
+/* ======================
+   PROGRESS / BAR FIX
+====================== */
+
+progress {
+  background-color: var(--surface);
+}
+
+progress::-webkit-progress-bar {
+  background-color: var(--surface);
+}
+
+progress::-webkit-progress-value {
+  background-color: var(--primary);
+}
+
+/* ======================
+   SCROLLBAR
+====================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}

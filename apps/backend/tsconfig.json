@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "lib": ["ES2020"],
+    "outDir": "./dist",
+    // "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "typeRoots": ["./types", "./node_modules/@types"],
+    "paths": {
+      "@/*": ["./*"],
+      "@/api/*": ["./api/*"],
+      "@/services/*": ["./services/*"],
+      "@/shared/*": ["./shared/*"],
+      "@stablecoin/types": ["../../packages/types/src"],
+      "@stablecoin/config": ["../../packages/config/src"],
+      "@stablecoin/utils": ["../../packages/utils/src"]
+    }
+  },
+  "include": ["api/**/*", "shared/**/*", "types/**/*"],
+  "exclude": ["node_modules", "dist", "services"]
+}
